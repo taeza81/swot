@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>선생님을 위한 학급 SWOT 분석기</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --strength: #10B981;
+            --weakness: #EF4444;
+            --opportunity: #3B82F6;
+            --threat: #F59E0B;
+            --bg-color: #F3F4F6;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #E0E7FF 0%, #F3F4F6 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .swot-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #E5E7EB;
+        }
+
+        .card-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .strength-header { border-color: var(--strength); color: var(--strength); }
+        .weakness-header { border-color: var(--weakness); color: var(--weakness); }
+        .opportunity-header { border-color: var(--opportunity); color: var(--opportunity); }
+        .threat-header { border-color: var(--threat); color: var(--threat); }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            resize: vertical;
+            background: rgba(255, 255, 255, 0.9);
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .tows-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            margin-bottom: 3rem;
+        }
+
+        .tows-section h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .tows-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .tows-box {
+            padding: 1.5rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px dashed #CBD5E1;
+        }
+
+        .tows-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tows-box.so h3 { color: #059669; }
+        .tows-box.st h3 { color: #D97706; }
+        .tows-box.wo h3 { color: #2563EB; }
+        .tows-box.wt h3 { color: #DC2626; }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px rgba(79, 70, 229, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text-main);
+            border: 1px solid #D1D5DB;
+        }
+
+        .btn-secondary:hover {
+            background: #F9FAFB;
+        }
+
+        .ai-guide {
+            background: linear-gradient(to right, #EEF2FF, #E0E7FF);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary);
+        }
+
+        .ai-guide p { margin-bottom: 0.5rem; }
+        
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #334155;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        @media (max-width: 768px) {
+            .swot-grid { grid-template-columns: 1fr; }
+            .tows-grid { grid-template-columns: 1fr; }
+            .actions { flex-direction: column; }
+        }
+
+        /* Custom Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            text-align: center;
+            transform: scale(0.95);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 400px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-content p {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn-danger {
+            background: var(--weakness);
+            color: white;
+            box-shadow: 0 4px 6px rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-danger:hover {
+            background: #DC2626;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="capture-area">
+    <header>
+        <h1>학급 SWOT 분석 & 전략 수립기</h1>
+        <p class="subtitle">우리 반의 현재 상황을 분석하고 더 나은 학급 경영 전략을 세워보세요.</p>
+    </header>
+
+    <div class="ai-guide" data-html2canvas-ignore>
+        <strong>✨ 사용방법</strong>
+        <p>1. 아래에 우리 반의 상황(SWOT)을 입력합니다.<br>
+           2. <strong>'AI 프롬프트 복사'</strong> 버튼을 누릅니다.<br>
+           3. Gemini 질문 창에 붙여넣기 하시면, AI가 즉시 완벽한 맞춤형 전략(TOWS)을 짜드립니다!</p>
+        <button class="btn-primary" onclick="copyPrompt()" style="margin-top: 10px;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+            AI 프롬프트 복사하기 (Gemini용)
+        </button>
+    </div>
+
+    <div class="swot-grid">
+        <!-- 강점 -->
+        <div class="card">
+            <div class="card-header strength-header">
+                <h2>S 강점 (Strengths)</h2>
+            </div>
+            <textarea id="s-input" placeholder="학급의 긍정적인 내부 요인을 입력하세요."></textarea>
+        </div>
+
+        <!-- 약점 -->
+        <div class="card">
+            <div class="card-header weakness-header">
+                <h2>W 약점 (Weaknesses)</h2>
+            </div>
+            <textarea id="w-input" placeholder="학급의 부정적인 내부 요인을 입력하세요."></textarea>
+        </div>
+
+        <!-- 기회 -->
+        <div class="card">
+            <div class="card-header opportunity-header">
+                <h2>O 기회 (Opportunities)</h2>
+            </div>
+            <textarea id="o-input" placeholder="학급의 긍정적인 외부 요인을 입력하세요."></textarea>
+        </div>
+
+        <!-- 위협 -->
+        <div class="card">
+            <div class="card-header threat-header">
+                <h2>T 위협 (Threats)</h2>
+            </div>
+            <textarea id="t-input" placeholder="학급의 부정적인 외부 요인을 입력하세요."></textarea>
+        </div>
+    </div>
+
+    <div class="tows-section" id="tows-capture-area">
+        <h2>TOWS 대응 전략 매트릭스</h2>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">
+            AI(Gemini)가 추천해준 전략이나 직접 생각하신 전략을 아래에 정리해보세요.
+        </p>
+        <div class="tows-grid">
+            <div class="tows-box so">
+                <h3>SO 전략 (강점-기회)</h3>
+                <textarea id="so-input"></textarea>
+            </div>
+            <div class="tows-box st">
+                <h3>ST 전략 (강점-위협)</h3>
+                <textarea id="st-input"></textarea>
+            </div>
+            <div class="tows-box wo">
+                <h3>WO 전략 (약점-기회)</h3>
+                <textarea id="wo-input"></textarea>
+            </div>
+            <div class="tows-box wt">
+                <h3>WT 전략 (약점-위협)</h3>
+                <textarea id="wt-input"></textarea>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="actions" data-html2canvas-ignore>
+    <button class="btn-secondary" onclick="exportToImage()">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+        이미지로 저장하기
+    </button>
+    <button class="btn-secondary" onclick="resetData()" style="color: #EF4444; border-color: #FCA5A5;">
+        초기화
+    </button>
+</div>
+
+<div id="toast">복사되었습니다!</div>
+
+<!-- Custom Confirm Modal -->
+<div id="confirm-modal" class="modal-overlay">
+    <div class="modal-content">
+        <p>정말 모든 데이터를 초기화하시겠습니까?</p>
+        <div class="modal-actions">
+            <button class="btn-secondary" onclick="closeModal()">취소</button>
+            <button class="btn-danger" onclick="executeReset()">확인</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 선생님이 제공한 기본 데이터
+    const defaultData = {
+        s: "",
+        w: "",
+        o: "",
+        t: ""
+    };
+
+    const inputs = ['s-input', 'w-input', 'o-input', 't-input', 'so-input', 'st-input', 'wo-input', 'wt-input'];
+
+    // 페이지 로드 시 데이터 복원 또는 기본값 세팅
+    window.onload = () => {
+        let hasData = false;
+        inputs.forEach(id => {
+            const saved = sessionStorage.getItem('swot_' + id);
+            if (saved) {
+                document.getElementById(id).value = saved;
+                if(saved.trim() !== '') hasData = true;
+            }
+        });
+
+        // 저장된 데이터가 전혀 없으면 기본값 세팅
+        if (!hasData) {
+            document.getElementById('s-input').value = defaultData.s;
+            document.getElementById('w-input').value = defaultData.w;
+            document.getElementById('o-input').value = defaultData.o;
+            document.getElementById('t-input').value = defaultData.t;
+        }
+
+        // 모든 입력창에 변경 감지 이벤트 추가 (자동 저장)
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', (e) => {
+                sessionStorage.setItem('swot_' + id, e.target.value);
+            });
+        });
+    };
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.style.opacity = '1';
+        setTimeout(() => toast.style.opacity = '0', 3000);
+    }
+
+    // AI에게 보낼 프롬프트 생성 및 복사
+    function copyPrompt() {
+        const s = document.getElementById('s-input').value;
+        const w = document.getElementById('w-input').value;
+        const o = document.getElementById('o-input').value;
+        const t = document.getElementById('t-input').value;
+
+        const prompt = `당신은 훌륭한 교육 전문가이자 학급 경영 컨설턴트입니다. 
+다음은 제가 맡은 학급의 SWOT 분석 데이터입니다.
+
+[강점 (Strengths)]
+${s}
+
+[약점 (Weaknesses)]
+${w}
+
+[기회 (Opportunities)]
+${o}
+
+[위협 (Threats)]
+${t}
+
+이 데이터를 바탕으로 우리 학급에 적용할 수 있는 TOWS 매트릭스 4가지 전략(SO, ST, WO, WT)을 구체적이고 실천 가능하게 작성해주세요. 
+전략은 개조식으로 깔끔하게 정리해주고, 교사가 당장 학급에서 적용해 볼 수 있는 팁을 포함해주세요.`;
+
+        // file:// 프로토콜 환경에서도 작동하는 호환성 높은 복사 방법
+        const textarea = document.createElement('textarea');
+        textarea.value = prompt;
+        // 화면에서 보이지 않게 처리
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        textarea.style.top = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        
+        try {
+            const successful = document.execCommand('copy');
+            if (successful) {
+                showToast('프롬프트가 복사되었습니다! Gemini 채팅창에 붙여넣기 하세요.');
+            } else {
+                alert('복사에 실패했습니다. 브라우저 설정을 확인해주세요.');
+            }
+        } catch (err) {
+            console.error('복사 실패:', err);
+            alert('이 브라우저에서는 복사 기능을 지원하지 않습니다.');
+        } finally {
+            document.body.removeChild(textarea);
+        }
+    }
+
+    // 이미지로 다운로드 (html2canvas 사용)
+    function exportToImage() {
+        showToast('이미지를 생성 중입니다...');
+        const target = document.getElementById('tows-capture-area');
+        
+        // 줄바꿈이 무시되는 textarea 렌더링 버그(html2canvas)를 우회하기 위해
+        // 캡처 전에 textarea를 동일한 스타일의 div로 임시 교체합니다.
+        const textareas = target.querySelectorAll('textarea');
+        const tempDivs = [];
+        
+        textareas.forEach(ta => {
+            const div = document.createElement('div');
+            const computed = window.getComputedStyle(ta);
+            
+            // 스타일 복제
+            div.style.width = computed.width;
+            div.style.minHeight = computed.minHeight;
+            div.style.padding = computed.padding;
+            div.style.border = computed.border;
+            div.style.borderRadius = computed.borderRadius;
+            div.style.fontSize = computed.fontSize;
+            div.style.fontFamily = computed.fontFamily;
+            div.style.lineHeight = computed.lineHeight;
+            div.style.background = computed.background;
+            div.style.color = computed.color;
+            div.style.boxSizing = 'border-box';
+            
+            // 줄바꿈 유지 및 텍스트 넘침 최적화 방지 핵심
+            div.style.whiteSpace = 'pre-wrap';
+            div.style.wordBreak = 'break-word';
+            div.style.overflow = 'hidden';
+            
+            div.textContent = ta.value;
+            
+            ta.parentNode.insertBefore(div, ta);
+            ta.style.display = 'none';
+            tempDivs.push({ div: div, ta: ta });
+        });
+        
+        html2canvas(target, { 
+            scale: 2, 
+            backgroundColor: '#F3F4F6' 
+        }).then(canvas => {
+            // 캡처 완료 후 임시 div 삭제 및 textarea 원상 복구
+            tempDivs.forEach(({ div, ta }) => {
+                div.remove();
+                ta.style.display = '';
+            });
+            
+            const link = document.createElement('a');
+            link.download = '학급_TOWS_전략.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('다운로드가 완료되었습니다.');
+        });
+    }
+
+    // 초기화 모달 표시
+    function resetData() {
+        document.getElementById('confirm-modal').classList.add('active');
+    }
+
+    // 초기화 모달 닫기
+    function closeModal() {
+        document.getElementById('confirm-modal').classList.remove('active');
+    }
+
+    // 실제 초기화 실행
+    function executeReset() {
+        closeModal();
+        inputs.forEach(id => {
+            sessionStorage.removeItem('swot_' + id);
+            document.getElementById(id).value = '';
+        });
+        
+        document.getElementById('s-input').value = defaultData.s;
+        document.getElementById('w-input').value = defaultData.w;
+        document.getElementById('o-input').value = defaultData.o;
+        document.getElementById('t-input').value = defaultData.t;
+        
+        showToast('초기화되었습니다.');
+    }
+</script>
+</body>
+</html>
